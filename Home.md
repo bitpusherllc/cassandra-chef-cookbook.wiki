@@ -46,3 +46,6 @@ override_attributes(
   }
 )
 ```
+
+## Per-node setup and deployment
+Deployment to an individual cluster node is done via `knife node run_list add <nodename> 'role[cassandra]'`.  Other than assigning a hostname in `/etc/hostname` and `/etc/hosts`, configuring Chef, and the JDK 8 setup linked above, the only manual step is `apt-get install python2.7`.  (This is needed to run `cqlsh`; it needn't be installed before launching Cassandra services).
